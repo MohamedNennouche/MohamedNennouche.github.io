@@ -1,12 +1,11 @@
 ---
 // Liens de contact : un monogramme + un libellé toujours visible.
 import { site } from '../lib/site';
-import { useT, type Lang } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang; compact?: boolean }
-const { lang, compact = false } = Astro.props;
-const t = useT(lang);
+const { compact = false } = Astro.props;
 
 const LABELS: Record<string, [string, string]> = {
   linkedin: ['in', 'LinkedIn'],
@@ -22,14 +21,14 @@ const links = Object.entries(site.links)
 ---
 <ul class:list={['contacts', { compact }]}>
   {
-    site.email && (
+    site.emails.map((email) => (
       <li>
-        <a href={`mailto:${site.email}`}>
+        <a href={`mailto:${email}`}>
           <span class="mono" aria-hidden="true"><Icon name="mail" size="1em" /></span>
-          <span>{compact ? t('contact.email') : site.email}</span>
+          <span>{email}</span>
         </a>
       </li>
-    )
+    ))
   }
   {
     links.map((l) => (

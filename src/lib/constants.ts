@@ -16,4 +16,4 @@ export const ACTIVITY_TAGS = [
   'autre',
 ] as const;
 
-export const COURSE_TYPES = ['cm', 'td', 'tp', 'seminaire', 'formation', 'projet', 'encadrement'] as const;
+export const COURSE_TYPES = ['cm', 'td', 'cmtd', 'tp', 'seminaire', 'formation', 'projet', 'encadrement'] as const;

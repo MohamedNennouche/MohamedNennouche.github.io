@@ -31,7 +31,7 @@ const jsonLd = {
     description: tr(site.tagline, lang),
     image: new URL(og.src, Astro.site).href,
     url: new URL(ROUTES.home[lang], Astro.site).href,
-    ...(site.email && { email: `mailto:${site.email}` }),
+    ...(site.emails[0] && { email: `mailto:${site.emails[0]}` }),
     affiliation: [
       { '@type': 'ResearchOrganization', name: tr(site.affiliation.name, lang), url: site.affiliation.url },
       { '@type': 'CollegeOrUniversity', name: tr(site.university.name, lang), url: site.university.url },

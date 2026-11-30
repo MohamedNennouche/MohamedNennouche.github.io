@@ -22,8 +22,10 @@ tagline:
   fr: Communications optiques sans fil, communications sémantiques et IA pour les systèmes sous-marins et aériens.
   en: Optical wireless communications, semantic communications and AI for underwater and aerial systems.
 
-# TODO : renseigner votre adresse professionnelle (AMU / LIS).
-email: ""
+# Adresses affichées (la première sert aussi aux données structurées SEO).
+emails:
+  - mohamed.nennouche@lis-lab.fr
+  - mohamed.nennouche@univ-amu.fr
 
 links:
   linkedin: https://www.linkedin.com/in/mohamed-nennouche/

@@ -18,7 +18,7 @@ Règles communes :
 
 | Je veux…                                   | Fichier(s)                                     |
 | ------------------------------------------ | ---------------------------------------------- |
-| changer mon titre, mon email, mes liens    | `src/data/site.yaml`                           |
+| changer mon titre, mes emails, mes liens   | `src/data/site.yaml`                           |
 | ajouter une publication                    | `src/data/publications.yaml`                   |
 | ajouter une actualité                      | `src/content/news/AAAA-MM-JJ-sujet.fr.md` (+ `.en.md`) |
 | ajouter une activité (séminaire, etc.)     | `src/content/activities/AAAA-MM-sujet.md`      |
@@ -99,9 +99,9 @@ Une entrée par cours, par type et par année universitaire. Les totaux d’heur
   program:
     fr: BUT R&T – 2e année
     en: BUT Networks & Telecom – 2nd year
-  type: cm            # cm | td | tp | seminaire | formation | projet | encadrement
-  year: 2024-2025
-  hours: 24           # facultatif
+  type: cm            # cm | td | cmtd | tp | seminaire | formation | projet | encadrement
+  year: 2024-2025     # ou une période cumulée : 2023-2026
+  hours: 24           # facultatif, en heures équivalent TD (HeTD)
 ```
 
 ## Expérience : `src/content/experience/`

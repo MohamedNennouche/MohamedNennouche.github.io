@@ -14,7 +14,7 @@ const siteSchema = z.object({
   university: z.object({ name: i18n, url }),
   location: z.string(),
   tagline: i18n,
-  email: z.union([z.email(), z.literal('')]),
+  emails: z.array(z.email()).default([]),
   links: z.record(z.string(), url),
   interests: z.array(i18n),
   skills: z.array(z.object({ label: i18n, items: z.array(i18n) })),
