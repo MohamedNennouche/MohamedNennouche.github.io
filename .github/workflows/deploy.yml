@@ -28,7 +28,10 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      # shortcut: `npm install` plutôt que `npm ci` — un verrou généré sous Windows omet des
+      # dépendances optionnelles wasm que `npm ci` exige sous Linux (bug npm). Repasser à `npm ci`
+      # si le verrou est régénéré sous Linux.
+      - run: npm install --no-audit --no-fund
 
       - name: Tests
         run: npm test

@@ -6,7 +6,7 @@ import PageHead from '../components/PageHead.astro';
 import PubItem from '../components/PubItem.astro';
 import Icon from '../components/Icon.astro';
 import { getNews } from '../lib/content';
-import { useT, fmtDate, type Lang } from '../i18n/ui';
+import { useT, fmtDate, RSS, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +18,7 @@ const lead = lang === 'fr' ? 'Les dernières nouvelles de mes travaux de recherc
 ---
 <Base lang={lang} route="news" title={t('nav.news')} description={lead}>
   <PageHead title={t('nav.news')} lead={lead}>
-    <a class="btn" href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'}><Icon name="rss" />{t('news.rss')}</a>
+    <a class="btn" href={RSS[lang]}><Icon name="rss" />{t('news.rss')}</a>
   </PageHead>
   <div class="wrap">
     <ol class="feed">

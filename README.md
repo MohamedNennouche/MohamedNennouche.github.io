@@ -1,46 +1,70 @@
-# Portfolio de Mohamed Nennouche
+# Mohamed Nennouche: Academic Website
 
-Site personnel de recherche : statique, bilingue (FR/EN), accessible (WCAG 2.2 AA) et optimisé pour le SEO. Il est construit avec [Astro](https://astro.build) et déployé sur GitHub Pages par GitHub Actions.
+Source code of the personal research website of Mohamed Nennouche, postdoctoral researcher at the Laboratory of Computer Science and Systems (LIS, UMR 7020), Aix-Marseille University.
 
-- **Contenu** : fichiers Markdown/YAML dans `src/content/` et `src/data/`. Le guide de saisie est dans [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Publications** : récupérées automatiquement par DOI (doi.org/CrossRef) et sur HAL (idHAL), puis rafraîchies chaque semaine.
-- **CV** : sources LaTeX dans `cv/`, compilées en PDF avec Tectonic à chaque déploiement.
-- **Design** : thème « eau profonde » sombre ou clair, fond animé interactif (canvas) désactivé si `prefers-reduced-motion`.
+**Live site:** https://mohamednennouche.github.io (English by default, French under `/fr/`).
 
-## Mise en ligne (une seule fois)
+## Overview
 
-1. Sur GitHub, créez un dépôt public nommé **`MohamedNennouche.github.io`**, sans README.
-2. Dans ce dossier :
-   ```bash
-   git remote add origin https://github.com/MohamedNennouche/MohamedNennouche.github.io.git
-   git push -u origin main
-   ```
-3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
-4. Suivez le déploiement dans l’onglet **Actions**. Le site est ensuite en ligne sur https://mohamednennouche.github.io.
-5. (Recommandé) Déclarez le site dans [Google Search Console](https://search.google.com/search-console) et soumettez `https://mohamednennouche.github.io/sitemap-index.xml`.
+The site is a statically generated, bilingual (English/French) academic portfolio. It is built with [Astro](https://astro.build) and deployed to GitHub Pages through GitHub Actions. It is designed to meet the WCAG 2.2 AA accessibility guidelines and current search-engine best practices.
 
-### Domaine personnel (plus tard)
+- **Content as data.** All content (news, activities, experience, education, courses taught, research statement) is stored as Markdown or YAML files in `src/content/` and `src/data/`. Each file is validated against a schema at build time, so a malformed entry stops the build with an explicit error message and never reaches the live site.
+- **Automatic bibliography.** Publications are declared by identifier only: a DOI, resolved through doi.org (CrossRef/DataCite), or a HAL identifier. With the author's idHAL, any new HAL deposit is added automatically. Duplicate records are merged, and the list is refreshed every week.
+- **Curriculum vitae.** The LaTeX sources in `cv/` (English and French) are compiled to PDF with [Tectonic](https://tectonic-typesetting.github.io) at each deployment. The downloadable CVs therefore always reflect the latest sources.
+- **Design.** The site has a dark "deep water" theme and a light theme. Its interactive background evokes underwater optical wireless links and is disabled when `prefers-reduced-motion` is set.
+- **Search-engine optimisation.**
+  - Page metadata: per-page metadata, canonical URLs and `hreflang` alternates.
+  - Sharing and indexing: Open Graph tags, an XML sitemap and RSS feeds.
+  - Structured data: JSON-LD (`Person`, `ScholarlyArticle`).
 
-Ajoutez un fichier `public/CNAME` contenant le domaine (ex. `nennouche.fr`), remplacez `site` dans `astro.config.mjs` et l’URL du sitemap dans `public/robots.txt`, puis configurez le DNS comme indiqué dans Settings → Pages.
+## Continuous integration and deployment
 
-## Développement local
+The workflow `.github/workflows/deploy.yml` runs on every push to `main`, on pull requests, weekly (Monday, 06:00 UTC) and on demand. It performs, in order:
+
+1. installation of dependencies and unit tests (`node --test`);
+2. compilation of the LaTeX CVs;
+3. retrieval of publication metadata from doi.org and HAL;
+4. type and content checks (`astro check`) and the static build;
+5. a Lighthouse CI audit (accessibility ≥ 0.95, SEO = 1, best practices ≥ 0.95);
+6. deployment to GitHub Pages (pushes to `main`, scheduled and manual runs only).
+
+### One-time repository setup
+
+In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. With the default "Deploy from a branch" setting, GitHub runs its own Jekyll build on the raw sources, and that build fails.
+
+## Local development
+
+Requirements: Node.js 24. Optionally, Tectonic on the `PATH` or in `.tools/` to compile the CVs.
 
 ```bash
 npm install
-npm run dev
+npm run dev           # development server at http://localhost:4321
+npm run cv            # compile cv/*.tex to public/cv/*.pdf
+npm run publications  # refresh src/data/publications.json from DOI/HAL
+npm test              # unit tests of the publication pipeline
+npm run check         # type and content validation
+npm run build         # production build in dist/
 ```
 
-Toutes les commandes sont listées dans [CONTRIBUTING.md](CONTRIBUTING.md#commandes-utiles).
+The editing guide, in French, documents the expected format of every content file: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Structure
+## Repository structure
 
 ```
-cv/                    sources LaTeX du CV (FR, EN)
-scripts/               build-cv.mjs, fetch-publications.mjs (+ tests)
-src/content/           actualités, activités, expérience, formation, présentation, recherche
-src/data/              site.yaml, publications.yaml (+ .json généré), courses.yaml
-src/i18n/ui.ts         libellés FR/EN et routes
-src/views/             pages (partagées FR/EN) ; src/pages/ ne fait que les instancier
-src/scripts/           fond animé
-.github/workflows/     CI/CD (tests, CV, publications, build, Lighthouse, déploiement)
+cv/                    LaTeX sources of the CV (EN, FR); cv/private.tex is local-only
+scripts/               CV build and publication retrieval (with tests)
+src/content/           news, activities, experience, education, profile, research
+src/data/              site identity, publication identifiers, courses taught
+src/i18n/ui.ts         interface strings and localised routes
+src/views/             page templates shared by both languages
+src/pages/             English routes at the root, French routes under fr/
+src/scripts/           interactive background
+.github/workflows/     CI/CD pipeline
 ```
+
+## Custom domain
+
+To serve the site from a personal domain:
+1. add `public/CNAME` containing the domain name;
+2. update `site` in `astro.config.mjs` and the sitemap URL in `public/robots.txt`;
+3. configure DNS as described in **Settings → Pages**.

@@ -5,9 +5,9 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/publications/index.html",
-        "http://localhost/enseignement/index.html",
-        "http://localhost/activites/index.html",
-        "http://localhost/en/index.html"
+        "http://localhost/teaching/index.html",
+        "http://localhost/activities/index.html",
+        "http://localhost/fr/index.html"
       ],
       "numberOfRuns": 1
     },

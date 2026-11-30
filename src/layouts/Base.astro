@@ -7,7 +7,7 @@ import { ClientRouter } from 'astro:transitions';
 import { getImage } from 'astro:assets';
 import photo from '../assets/photo.jpg';
 import { site } from '../lib/site';
-import { ROUTES, NAV, useT, tr, type Lang, type RouteKey } from '../i18n/ui';
+import { ROUTES, RSS, NAV, useT, tr, type Lang, type RouteKey } from '../i18n/ui';
 import Icon from '../components/Icon.astro';
 import Contacts from '../components/Contacts.astro';
 
@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
         <>
           <link rel="alternate" hreflang="fr" href={url('fr')} />
           <link rel="alternate" hreflang="en" href={url('en')} />
-          <link rel="alternate" hreflang="x-default" href={url('fr')} />
+          <link rel="alternate" hreflang="x-default" href={url('en')} />
         </>
       )
     }
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
       rel="alternate"
       type="application/rss+xml"
       title={`${site.name} – ${t('nav.news')}`}
-      href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'}
+      href={RSS[lang]}
     />
     <meta name="theme-color" content="#051a2b" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#eef5f6" media="(prefers-color-scheme: light)" />
@@ -152,7 +152,7 @@ const year = new Date().getFullYear();
         <Contacts lang={lang} compact />
         <p class="muted small">
           © {year} {site.name}. {t('footer.built')}{' '}
-          <a href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'}>{t('news.rss')}</a>
+          <a href={RSS[lang]}>{t('news.rss')}</a>
         </p>
       </div>
     </footer>

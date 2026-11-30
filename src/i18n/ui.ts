@@ -1,17 +1,19 @@
 // Libellés de l'interface, routes et utilitaires bilingues.
-export const LANGS = ['fr', 'en'] as const;
+// L’anglais est la langue par défaut (racine du site) ; le français est sous /fr/.
+export const LANGS = ['en', 'fr'] as const;
 export type Lang = (typeof LANGS)[number];
 
 export const ROUTES = {
-  home: { fr: '/', en: '/en/' },
-  research: { fr: '/recherche/', en: '/en/research/' },
-  news: { fr: '/actualites/', en: '/en/news/' },
-  publications: { fr: '/publications/', en: '/en/publications/' },
-  teaching: { fr: '/enseignement/', en: '/en/teaching/' },
-  path: { fr: '/parcours/', en: '/en/background/' },
-  activities: { fr: '/activites/', en: '/en/activities/' },
-  cv: { fr: '/cv/', en: '/en/cv/' },
+  home: { en: '/', fr: '/fr/' },
+  research: { en: '/research/', fr: '/fr/recherche/' },
+  news: { en: '/news/', fr: '/fr/actualites/' },
+  publications: { en: '/publications/', fr: '/fr/publications/' },
+  teaching: { en: '/teaching/', fr: '/fr/enseignement/' },
+  path: { en: '/background/', fr: '/fr/parcours/' },
+  activities: { en: '/activities/', fr: '/fr/activites/' },
+  cv: { en: '/cv/', fr: '/fr/cv/' },
 } as const;
+export const RSS = { en: '/rss.xml', fr: '/fr/rss.xml' } as const;
 export type RouteKey = keyof typeof ROUTES;
 
 /** Pages présentes dans le menu, dans l'ordre. */
