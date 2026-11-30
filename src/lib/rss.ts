@@ -11,7 +11,7 @@ export async function newsFeed(context: APIContext, lang: Lang) {
     description: tr(site.tagline, lang),
     site: context.site!,
     items: news.map((n) => ({
-      title: n.publication ? `${UI[lang]['news.auto']} : ${n.title}` : n.title,
+      title: n.publication ? `${UI[lang]['news.auto']}${lang === 'fr' ? ' : ' : ': '}${n.title}` : n.title,
       pubDate: n.date,
       link: n.link ?? `${ROUTES.news[lang]}#${n.id}`,
       description: n.publication ? [n.publication.authors.join(', '), n.publication.venue].filter(Boolean).join('. ') : n.entry?.body?.slice(0, 280),
