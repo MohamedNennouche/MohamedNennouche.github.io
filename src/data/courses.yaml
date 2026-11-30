@@ -1,0 +1,83 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# COURS RÉALISÉS : une entrée par (cours, type, année universitaire).
+# Les totaux d’heures par établissement et par année sont calculés tout seuls.
+#
+# - title: { fr: Intitulé, en: Title }      # « en » facultatif
+#   institution: Nom de l’établissement     # sert à regrouper les tableaux
+#   program: { fr: BUT R&T – 2e année, en: BUT Networks & Telecom – 2nd year }
+#   type: cm | td | tp | seminaire | formation | projet | encadrement
+#   year: 2024-2025
+#   hours: 24                               # facultatif (affiche « — » si absent)
+#
+# TODO : compléter avec la liste exhaustive (heures, années, établissements).
+# ─────────────────────────────────────────────────────────────────────────────
+
+- title:
+     fr: Physique des télécoms
+     en: Telecommunications physics
+  institution: Aix-Marseille Université – IUT R&T
+  program:
+    fr: BUT R&T – 2e année
+    en: BUT Networks & Telecom – 2nd year
+  type: cm
+  year: 2024-2025
+
+- title:
+     fr: Signaux et systèmes pour les transmissions
+     en: Signals and systems for transmission
+  institution: Aix-Marseille Université – IUT R&T
+  program:
+    fr: BUT R&T – 1re année
+    en: BUT Networks & Telecom – 1st year
+  type: tp
+  year: 2024-2025
+
+- title:
+     fr: Algorithmique
+     en: Algorithmics
+  institution: Aix-Marseille Université – Polytech Marseille
+  program:
+    fr: Cycle ingénieur – 1re année
+    en: Engineering programme – 1st year
+  type: td
+  year: 2025-2026
+
+- title:
+     fr: Introduction à la programmation (langage C)
+     en: Introduction to programming (C language)
+  institution: Aix-Marseille Université – Polytech Marseille
+  program:
+    fr: Cycle ingénieur – 1re année
+    en: Engineering programme – 1st year
+  type: tp
+  year: 2025-2026
+
+- title:
+     fr: Les communications optiques sans fil dans le monde d’aujourd’hui
+     en: Optical wireless communications in today’s world
+  institution: Centrale Méditerranée
+  program:
+    fr: Cycle ingénieur – 3e/4e année
+    en: Engineering programme – 3rd/4th year
+  type: seminaire
+  year: 2024-2025
+
+- title:
+     fr: L’IoT pour les bâtiments intelligents avec MQTT
+     en: IoT for smart buildings with MQTT
+  institution: Centrale Méditerranée
+  program:
+    fr: Cycle ingénieur – 3e/4e année
+    en: Engineering programme – 3rd/4th year
+  type: formation
+  year: 2024-2025
+
+- title:
+     fr: Communications numériques, IoT et 5G/6G
+     en: Digital communications, IoT and 5G/6G
+  institution: Centrale Méditerranée
+  program:
+    fr: Cycle ingénieur – 3e/4e année
+    en: Engineering programme – 3rd/4th year
+  type: tp
+  year: 2023-2024

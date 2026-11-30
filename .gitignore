@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.tools/
+.lighthouseci/
+# PDF générés par `npm run cv` (et par la CI à chaque déploiement)
+public/cv/*.pdf
+.DS_Store
+.claude/
+cv/private.tex

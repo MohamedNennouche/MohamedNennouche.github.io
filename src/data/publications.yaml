@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# PUBLICATIONS : ajoutez seulement un identifiant ; titre, auteurs, revue et
+# date sont récupérés automatiquement à chaque déploiement.
+#
+#   - doi: 10.xxxx/yyyy        → via doi.org (CrossRef, DataCite/arXiv…)
+#   - hal: hal-01234567        → via l'API HAL (publications sans DOI)
+#
+# Champs facultatifs pour corriger ou compléter une entrée :
+#   status: submitted          → « soumis / en cours d'évaluation » (défaut : publié)
+#   venue: "Nom de la revue"   → remplace la revue/conférence détectée
+#   type: journal | conference | preprint | thesis | chapter | book | other
+#   note: "Prix du meilleur article"
+# ─────────────────────────────────────────────────────────────────────────────
+
+# idHAL : toutes les publications déposées sur HAL sous cet identifiant sont
+# ajoutées automatiquement (les doublons avec les DOI ci-dessous sont fusionnés).
+idHAL: mohamed-nennouche
+
+# DOI ou identifiants HAL à masquer, même s'ils sont trouvés automatiquement.
+exclude: []
+
+items:
+  - doi: 10.1109/JPHOT.2026.3691676
+  - doi: 10.1109/CommNet68224.2025.11288833
+  - doi: 10.1109/CSNDSP60683.2024.10636416
+  - hal: hal-05665330
+    status: submitted
+    type: journal
+    venue: Proceedings of the IEEE
+  - doi: 10.48550/arXiv.2605.22861
+    status: submitted
+    type: journal
+    venue: IEEE Wireless Communications Letters
+  - hal: tel-05700606   # thèse de doctorat (sans idHAL sur HAL)

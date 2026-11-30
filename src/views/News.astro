@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PubItem from '../components/PubItem.astro';
+import Icon from '../components/Icon.astro';
+import { getNews } from '../lib/content';
+import { useT, fmtDate, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const news = await Promise.all(
+  (await getNews(lang)).map(async (n) => ({ ...n, Content: n.entry ? (await render(n.entry)).Content : null })),
+);
+const lead = lang === 'fr' ? 'Les dernières nouvelles de mes travaux de recherche et d’enseignement.' : 'Recent news about my research and teaching.';
+---
+<Base lang={lang} route="news" title={t('nav.news')} description={lead}>
+  <PageHead title={t('nav.news')} lead={lead}>
+    <a class="btn" href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'}><Icon name="rss" />{t('news.rss')}</a>
+  </PageHead>
+  <div class="wrap">
+    <ol class="feed">
+      {
+        news.map((n) => (
+          <li id={n.id}>
+            <article lang={n.lang !== lang ? n.lang : undefined}>
+              <time datetime={n.date.toISOString().slice(0, 10)}>{fmtDate(n.date, lang, n.publication ? 'month' : 'day')}</time>
+              {n.publication ? (
+                <>
+                  <h2 lang={lang}>{t('news.auto')}</h2>
+                  <PubItem pub={n.publication} lang={lang} />
+                </>
+              ) : (
+                <>
+                  <h2>{n.title}</h2>
+                  {n.entry?.data.image && (
+                    <Image class="news-img" src={n.entry.data.image} alt={n.entry.data.imageAlt ?? ''} widths={[480, 800]} sizes="(max-width: 50rem) 100vw, 46rem" />
+                  )}
+                  <div class="prose">{n.Content && <n.Content />}</div>
+                  {n.link && <a href={n.link} lang={lang}>{t('news.readMore')}<span class="visually-hidden"> : {n.title}</span></a>}
+                </>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .page-head .btn {
+    margin-top: 0.5rem;
+  }
+  .feed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: calc(var(--measure) + 3rem);
+  }
+  .feed > li {
+    position: relative;
+    padding: 0 0 2.5rem 2rem;
+    border-left: 1px solid var(--current);
+  }
+  .feed > li::before {
+    content: '';
+    position: absolute;
+    left: -0.4rem;
+    top: 0.35rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--abyss);
+    border: 2px solid var(--signal);
+  }
+  time {
+    color: var(--silt);
+    font-size: var(--step--1);
+  }
+  .feed :global(.news-img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: var(--step-2);
+    margin: 0.2rem 0 0.75rem;
+  }
+</style>

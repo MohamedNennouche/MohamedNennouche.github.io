@@ -1,0 +1,70 @@
+name: Build & deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # chaque lundi à 6 h UTC : rafraîchit les publications HAL/CrossRef
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      - name: Installer Tectonic (LaTeX)
+        uses: wtfjoke/setup-tectonic@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compiler les CV (FR + EN)
+        run: npm run cv
+
+      - name: Récupérer les publications (DOI / HAL)
+        run: npm run publications
+
+      - name: Vérifier les types et le contenu
+        run: npm run check
+
+      - name: Construire le site
+        run: npm run build
+
+      - name: Lighthouse CI (accessibilité, SEO, performance)
+        run: npx --yes @lhci/cli@0.16.1 autorun
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

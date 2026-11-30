@@ -1,0 +1,109 @@
+---
+// Frise chronologique (formation ou expérience), du plus récent au plus ancien.
+import type { CollectionEntry } from 'astro:content';
+import { tr, langOf, fmtRange, type Lang } from '../i18n/ui';
+
+type Item = CollectionEntry<'experience'> | CollectionEntry<'education'>;
+interface Props { items: Item[]; lang: Lang }
+const { items, lang } = Astro.props;
+---
+<ol class="timeline">
+  {
+    items.map(({ data }) => {
+      const isExp = 'role' in data;
+      const title = isExp ? data.role : data.degree;
+      const sub = isExp ? data.org : data.institution;
+      const text = isExp ? data.summary : data.details;
+      return (
+        <li>
+          <p class="when">{fmtRange(data.start, data.end, lang)}</p>
+          <h3>
+            <span lang={langOf(title, lang)}>{tr(title, lang)}</span>
+            {!isExp && data.field && <span class="field" lang={langOf(data.field, lang)}>{tr(data.field, lang)}</span>}
+          </h3>
+          <p class="where">
+            <span lang={langOf(sub, lang)}>{tr(sub, lang)}</span>
+            {data.location && <span lang={langOf(data.location, lang)}>, {tr(data.location, lang)}</span>}
+            {!isExp && data.grade && <span>, {data.grade}</span>}
+          </p>
+          {text && <p lang={langOf(text, lang)}>{tr(text, lang)}</p>}
+          {!isExp && data.highlight && <p class="highlight" lang={langOf(data.highlight, lang)}>{tr(data.highlight, lang)}</p>}
+          {isExp && data.tools.length > 0 && (
+            <ul class="tools" lang="en">
+              {data.tools.map((x) => <li>{x}</li>)}
+            </ul>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: calc(var(--measure) + 3rem);
+  }
+  .timeline > li {
+    position: relative;
+    padding: 0 0 2.25rem 2rem;
+    border-left: 1px solid var(--current);
+  }
+  .timeline > li:last-child {
+    padding-bottom: 0.5rem;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    left: -0.4rem;
+    top: 0.4rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--abyss);
+    border: 2px solid var(--signal);
+  }
+  .timeline > li:first-child::before {
+    background: var(--signal);
+    box-shadow: 0 0 0 4px var(--glow);
+  }
+  .when {
+    margin: 0;
+    color: var(--silt);
+    font-size: var(--step--1);
+  }
+  h3 {
+    margin: 0.15rem 0 0.1rem;
+  }
+  .field {
+    display: block;
+    font-weight: 400;
+    color: var(--silt);
+    font-size: 0.95em;
+  }
+  .where {
+    color: var(--silt);
+    margin-bottom: 0.5rem;
+  }
+  .highlight {
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--signal);
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tools li {
+    font-size: var(--step--1);
+    padding: 0.05em 0.6em;
+    border: 1px solid var(--current);
+    border-radius: 999px;
+    color: var(--silt);
+  }
+</style>

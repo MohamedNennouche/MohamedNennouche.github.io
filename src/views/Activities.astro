@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FilterBar from '../components/FilterBar.astro';
+import { getActivities, groupByYear } from '../lib/content';
+import { ACTIVITY_TAGS } from '../lib/constants';
+import { useT, tr, langOf, fmtDate, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const activities = await getActivities();
+const options = ACTIVITY_TAGS.map((tag) => ({
+  value: tag,
+  label: t(`tag.${tag}`),
+  count: activities.filter((a) => a.data.tags.includes(tag)).length,
+})).filter((o) => o.count > 0);
+const groups = groupByYear(activities, (a) => a.data.date);
+const when = (d: Date, end?: Date) =>
+  end ? `${fmtDate(d, lang)} – ${fmtDate(end, lang)}` : fmtDate(d, lang, d.getUTCDate() > 1 ? 'day' : 'month');
+const lead =
+  lang === 'fr'
+    ? 'Conférences, séminaires invités, réseaux scientifiques, relectures, médiation et engagement associatif.'
+    : 'Conferences, invited seminars, scientific networks, peer review, outreach and volunteering.';
+---
+<Base lang={lang} route="activities" title={t('nav.activities')} description={lead}>
+  <PageHead title={t('nav.activities')} lead={lead} />
+  <div class="wrap">
+    <FilterBar lang={lang} target="activity-list" total={activities.length} options={options} />
+    <div id="activity-list">
+      {
+        groups.map(([year, items]) => (
+          <section class="year-group" data-group aria-labelledby={`a${year}`}>
+            <h2 id={`a${year}`}>{year}</h2>
+            <ul>
+              {items.map(({ data }) => (
+                <li data-filter={data.tags.join(' ')}>
+                  <article>
+                    <p class="tags">
+                      {data.tags.map((tag) => <span class="chip">{t(`tag.${tag}`)}</span>)}
+                    </p>
+                    <h3 lang={langOf(data.title, lang)}>
+                      {data.link ? <a href={data.link}>{tr(data.title, lang)}</a> : tr(data.title, lang)}
+                    </h3>
+                    <p class="meta">
+                      {when(data.date, data.end)}
+                      {data.location && (
+                        <>
+                          <br />
+                          <span lang={langOf(data.location, lang)}>{tr(data.location, lang)}</span>
+                        </>
+                      )}
+                    </p>
+                    {data.summary && <p lang={langOf(data.summary, lang)}>{tr(data.summary, lang)}</p>}
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  article {
+    max-width: var(--measure);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.4rem;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+  }
+  h3 a {
+    color: var(--foam);
+    text-decoration-color: var(--signal);
+  }
+  .meta {
+    color: var(--silt);
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  article p:last-child {
+    margin-bottom: 0;
+  }
+</style>

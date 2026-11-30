@@ -1,0 +1,97 @@
+---
+// Boutons de filtre. Sans JavaScript (pas de classe .js sur <html>), ils sont masqués et tout le contenu reste visible.
+// Les éléments filtrés portent data-filter="valeur1 valeur2" dans le conteneur `target`.
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; target: string; total: number; options: { value: string; label: string; count: number }[] }
+const { lang, target, total, options } = Astro.props;
+const t = useT(lang);
+---
+<div class="filter" data-target={target}>
+  <p class="visually-hidden" id={`${target}-label`}>{t('filter.label')}</p>
+  <div class="buttons" role="group" aria-labelledby={`${target}-label`}>
+    <button type="button" data-value="" aria-pressed="true">{t('all')}</button>
+    {
+      options.map((o) => (
+        <button type="button" data-value={o.value} aria-pressed="false">
+          {o.label} <span class="count">{o.count}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="status muted" aria-live="polite"><span data-count>{total}</span> {t('filter.count')}</p>
+</div>
+
+<script>
+  function initFilters() {
+    document.querySelectorAll<HTMLElement>('.filter[data-target]').forEach((bar) => {
+      const root = document.getElementById(bar.dataset.target!);
+      if (!root) return;
+      const items = [...root.querySelectorAll<HTMLElement>('[data-filter]')];
+      const count = bar.querySelector('[data-count]')!;
+      const apply = (value: string) => {
+        let shown = 0;
+        for (const it of items) {
+          const ok = !value || it.dataset.filter!.split(' ').includes(value);
+          it.hidden = !ok;
+          if (ok) shown++;
+        }
+        // Masque les groupes (années) devenus vides
+        root.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+          g.hidden = !g.querySelector('[data-filter]:not([hidden])');
+        });
+        count.textContent = String(shown);
+        bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+      };
+      bar.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => apply(b.dataset.value!)));
+      apply('');
+    });
+  }
+  document.addEventListener('astro:page-load', initFilters);
+</script>
+
+<style>
+  .filter {
+    margin-block: 0 1.5rem;
+  }
+  :global(html:not(.js)) .filter {
+    display: none;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 2.5rem;
+    padding: 0.35em 0.9em;
+    border-radius: 999px;
+    border: 1px solid var(--current);
+    background: var(--veil);
+    color: var(--foam);
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  button:hover {
+    border-color: var(--signal);
+  }
+  button[aria-pressed='true'] {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--signal-ink);
+    font-weight: 650;
+  }
+  .count {
+    font-size: 0.8em;
+    opacity: 0.75;
+  }
+  .status {
+    margin: 0.75rem 0 0;
+    font-size: var(--step--1);
+  }
+</style>

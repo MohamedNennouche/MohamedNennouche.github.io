@@ -1,0 +1,53 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../lib/site';
+import { useT, tr, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const entry = await getEntry('research', lang);
+const { Content } = entry ? await render(entry) : { Content: null };
+const lead =
+  lang === 'fr'
+    ? 'Communications optiques sans fil, communications sémantiques et intelligence artificielle pour les systèmes sous-marins, de surface et aériens.'
+    : 'Optical wireless communications, semantic communications and artificial intelligence for underwater, surface and aerial systems.';
+---
+<Base lang={lang} route="research" title={t('nav.research')} description={lead}>
+  <PageHead title={entry?.data.title ?? t('nav.research')} lead={lead} />
+  <div class="wrap">
+    <section class="section" aria-labelledby="interests">
+      <h2 id="interests" class="visually-hidden">{t('home.interests')}</h2>
+      <ul class="interests">{site.interests.map((i) => <li>{tr(i, lang)}</li>)}</ul>
+    </section>
+    <div class="prose panel research">{Content && <Content />}</div>
+  </div>
+</Base>
+
+<style>
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .interests li {
+    padding: 0.35em 0.9em;
+    border: 1px solid var(--current);
+    border-radius: 999px;
+    background: var(--veil);
+  }
+  .research {
+    max-width: calc(var(--measure) + 4rem);
+  }
+  .research :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .research :global(strong) {
+    color: var(--foam);
+  }
+</style>

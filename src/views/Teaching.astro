@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getExperience, getCourses } from '../lib/content';
+import { useT, tr, langOf, fmtRange, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const roles = (await getExperience()).filter((e) => e.data.teaching);
+const courses = await getCourses();
+
+const sum = (xs: { hours?: number }[]) => xs.reduce((s, c) => s + (c.hours ?? 0), 0);
+const fmtH = (h: number) => (h ? new Intl.NumberFormat(lang).format(h) : '—');
+const institutions = [...new Set(courses.map((c) => c.institution))];
+const byInstitution = institutions.map((inst) => ({
+  inst,
+  rows: courses.filter((c) => c.institution === inst).sort((a, b) => b.year.localeCompare(a.year)),
+}));
+const years = [...new Set(courses.map((c) => c.year))].sort().reverse();
+const total = sum(courses);
+const lead =
+  lang === 'fr'
+    ? 'Enseignements en télécommunications, traitement du signal, IoT et programmation, à Aix-Marseille Université et à Centrale Méditerranée.'
+    : 'Teaching in telecommunications, signal processing, IoT and programming at Aix-Marseille University and Centrale Méditerranée.';
+---
+<Base lang={lang} route="teaching" title={t('nav.teaching')} description={lead}>
+  <PageHead title={t('nav.teaching')} lead={lead} />
+  <div class="wrap">
+    <section class="section" aria-labelledby="roles">
+      <h2 id="roles">{t('teach.roles')}</h2>
+      <ul class="roles">
+        {
+          roles.map((r) => (
+            <li>
+              <h3 lang={langOf(r.data.role, lang)}>{tr(r.data.role, lang)}</h3>
+              <p class="meta">
+                <span lang={langOf(r.data.org, lang)}>{tr(r.data.org, lang)}</span>
+                <br />
+                {fmtRange(r.data.start, r.data.end, lang)}
+              </p>
+              <p lang={langOf(r.data.summary, lang)}>{tr(r.data.summary, lang)}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="courses">
+      <h2 id="courses">{t('teach.courses')}</h2>
+      {
+        total > 0 && (
+          <dl class="totals">
+            <div>
+              <dt>{t('teach.total')}</dt>
+              <dd>
+                {fmtH(total)} {t('teach.totalHours')}
+              </dd>
+            </div>
+            {years.map((y) => (
+              <div>
+                <dt>{y}</dt>
+                <dd>{fmtH(sum(courses.filter((c) => c.year === y)))} h</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      {
+        byInstitution.map(({ inst, rows }) => (
+          <div class="table-wrap" tabindex="0" role="region" aria-label={`${t('teach.caption')} ${inst}`}>
+            <table>
+              <caption>{inst}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t('teach.course')}</th>
+                  <th scope="col">{t('teach.program')}</th>
+                  <th scope="col">{t('teach.type')}</th>
+                  <th scope="col">{t('teach.year')}</th>
+                  <th scope="col" class="num">{t('teach.hours')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((c) => (
+                  <tr>
+                    <th scope="row" lang={langOf(c.title, lang)}>{tr(c.title, lang)}</th>
+                    <td lang={langOf(c.program, lang)}>{tr(c.program, lang)}</td>
+                    <td>{t(`type.${c.type}`)}</td>
+                    <td>{c.year}</td>
+                    <td class="num">{fmtH(c.hours ?? 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="4">{t('teach.total')}</th>
+                  <td class="num">{fmtH(sum(rows))}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .roles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+  }
+  .roles li {
+    padding: 1.25rem 1.5rem;
+    background: var(--veil);
+    border: 1px solid var(--current);
+    border-top: 3px solid var(--signal);
+    border-radius: var(--radius);
+  }
+  .roles h3 {
+    margin-bottom: 0.25rem;
+  }
+  .meta {
+    color: var(--silt);
+    font-size: 0.95rem;
+  }
+  .roles li p:last-child {
+    margin: 0;
+  }
+  .totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 0 0 2rem;
+  }
+  .totals div:first-child dd {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--foam);
+  }
+  .totals dt {
+    color: var(--silt);
+    font-size: var(--step--1);
+  }
+  .totals dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border: 1px solid var(--current);
+    border-radius: var(--radius);
+    background: var(--veil);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  caption {
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    padding: 1rem 1rem 0.5rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--current);
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--silt);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  tfoot th,
+  tfoot td {
+    font-weight: 700;
+  }
+</style>

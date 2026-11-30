@@ -1,0 +1,374 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+import { site } from '../lib/site';
+import { ROUTES, NAV, useT, tr, type Lang, type RouteKey } from '../i18n/ui';
+import Icon from '../components/Icon.astro';
+import Contacts from '../components/Contacts.astro';
+
+interface Props {
+  lang: Lang;
+  route?: RouteKey; // absent pour la page 404
+  title?: string; // absent = page d'accueil
+  description: string;
+  jsonLd?: object | object[];
+}
+const { lang, route, title, description, jsonLd } = Astro.props;
+const t = useT(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${tr(site.title, lang)}`;
+const url = (l: Lang) => new URL(route ? ROUTES[route][l] : ROUTES.home[l], Astro.site).href;
+const canonical = route ? url(lang) : undefined;
+const og = await getImage({ src: photo, width: 1200, height: 1200, format: 'jpg' });
+const ogImage = new URL(og.src, Astro.site).href;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      route && (
+        <>
+          <link rel="alternate" hreflang="fr" href={url('fr')} />
+          <link rel="alternate" hreflang="en" href={url('en')} />
+          <link rel="alternate" hreflang="x-default" href={url('fr')} />
+        </>
+      )
+    }
+    {!route && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} – ${t('nav.news')}`}
+      href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'}
+    />
+    <meta name="theme-color" content="#051a2b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef5f6" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content={route === 'home' ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content={`${site.name}`} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_GB' : 'fr_FR'} />
+    {route === 'home' && <meta property="profile:first_name" content={site.name.split(' ')[0]} />}
+    {route === 'home' && <meta property="profile:last_name" content={site.name.split(' ').slice(1).join(' ')} />}
+    <meta name="twitter:card" content="summary" />
+
+    {[jsonLd].flat().filter(Boolean).map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+    <script is:inline>
+      // Thème : choix mémorisé, sinon préférence système. Exécuté avant l'affichage (pas de flash).
+      (function () {
+        var apply = function () {
+          var saved = null;
+          try { saved = localStorage.getItem('theme'); } catch (e) {}
+          var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.add('js');
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{t('skip')}</a>
+    <canvas id="ocean-field" aria-hidden="true" transition:persist></canvas>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={ROUTES.home[lang]} aria-current={route === 'home' ? 'page' : undefined}>
+          {site.name}
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <Icon name="menu" />
+          <span>{t('nav.menu')}</span>
+        </button>
+        <nav id="site-nav" class="nav" aria-label={t('nav.main')}>
+          <ul>
+            {
+              NAV.map((key) => (
+                <li>
+                  <a href={ROUTES[key][lang]} aria-current={key === route ? 'page' : undefined}>
+                    {t(`nav.${key}`)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="tools">
+            <a
+              class="lang"
+              href={route ? ROUTES[route][other] : ROUTES.home[other]}
+              hreflang={other}
+              lang={other}
+              aria-label={t('lang.switch')}
+            >
+              {t('lang.label')}
+            </a>
+            <button class="theme" type="button" aria-pressed="true">
+              <span class="visually-hidden">{t('theme.toggle')}</span>
+              <span class="i-moon"><Icon name="moon" /></span>
+              <span class="i-sun"><Icon name="sun" /></span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">{site.name}</p>
+          <p class="muted">
+            {tr(site.title, lang)}, <a href={site.affiliation.url}>{tr(site.affiliation.name, lang)}</a>,
+            {' '}{tr(site.university.name, lang)}
+          </p>
+        </div>
+        <Contacts lang={lang} compact />
+        <p class="muted small">
+          © {year} {site.name}. {t('footer.built')}{' '}
+          <a href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'}>{t('news.rss')}</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      import { startOceanField } from '../scripts/ocean-field';
+
+      // Le canvas persiste entre les pages : on ne démarre l'animation qu'une fois.
+      const canvas = document.getElementById('ocean-field') as HTMLCanvasElement | null;
+      if (canvas && !canvas.dataset.started) {
+        canvas.dataset.started = '1';
+        startOceanField(canvas);
+      }
+
+      function initChrome() {
+        const html = document.documentElement;
+        const theme = document.querySelector<HTMLButtonElement>('.theme');
+        const sync = () => theme?.setAttribute('aria-pressed', String(html.dataset.theme === 'dark'));
+        sync();
+        theme?.addEventListener('click', () => {
+          html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('theme', html.dataset.theme);
+          } catch {}
+          sync();
+        });
+
+        const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+        const header = document.querySelector('.site-header');
+        btn?.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          header?.toggleAttribute('data-open', open);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+            btn.setAttribute('aria-expanded', 'false');
+            header?.removeAttribute('data-open');
+            btn.focus();
+          }
+        });
+      }
+      document.addEventListener('astro:page-load', initChrome);
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--signal);
+    color: var(--signal-ink);
+    font-weight: 700;
+    border-radius: var(--radius);
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  #ocean-field {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+  main:focus {
+    outline: none;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--abyss) 94%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--current);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4rem;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--foam);
+    text-decoration: none;
+    white-space: nowrap;
+    margin-right: auto;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav ul {
+    display: flex;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    color: var(--silt);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-radius: var(--radius);
+  }
+  .nav ul a:hover {
+    color: var(--foam);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--foam);
+    box-shadow: inset 0 -2px 0 var(--signal);
+    border-radius: 0;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--current);
+  }
+  .lang {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .theme,
+  .menu-btn {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--silt);
+    cursor: pointer;
+    border-radius: var(--radius);
+  }
+  .theme:hover,
+  .menu-btn:hover {
+    color: var(--foam);
+  }
+  .theme[aria-pressed='true'] .i-moon,
+  .theme[aria-pressed='false'] .i-sun {
+    display: none;
+  }
+  .menu-btn {
+    display: none;
+    grid-auto-flow: column;
+    gap: 0.4rem;
+    padding-inline: 0.6rem;
+    font: inherit;
+  }
+
+  @media (max-width: 62rem) {
+    .js .menu-btn {
+      display: inline-grid;
+    }
+    .bar {
+      flex-wrap: wrap;
+      gap: 0 1rem;
+    }
+    .nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 1rem;
+    }
+    .js .site-header:not([data-open]) .nav {
+      display: none;
+    }
+    .nav ul {
+      flex-direction: column;
+    }
+    .nav a[aria-current='page'] {
+      box-shadow: inset 2px 0 0 var(--signal);
+    }
+    .tools {
+      border-left: 0;
+      padding: 0.5rem 0 0;
+      border-top: 1px solid var(--current);
+    }
+  }
+
+  .site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--current);
+    background: var(--veil);
+  }
+  .foot {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 2.5rem;
+  }
+  .foot-name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    margin: 0;
+  }
+  .foot p {
+    margin: 0;
+  }
+  .small {
+    font-size: var(--step--1);
+  }
+</style>

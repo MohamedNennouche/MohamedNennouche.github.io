@@ -1,0 +1,307 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Design tokens. Sombre « eau profonde » par défaut, clair « eau de surface ».
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --abyss: #051a2b;        /* fond */
+  --deep: #0a2639;         /* surfaces */
+  --current: #123650;      /* bordures, filets */
+  --foam: #e4f0f3;         /* texte */
+  --silt: #94b3c0;         /* texte secondaire (AA sur --abyss) */
+  --signal: #62dcea;       /* accent : laser bleu-vert */
+  --signal-ink: #04202d;   /* texte posé sur --signal */
+  --glow: rgba(98, 220, 234, 0.16);
+  --field-particle: 200, 238, 245;
+  --field-ray: 98, 220, 234;
+  --veil: rgba(5, 26, 43, 0.72);
+
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  /* Échelle typographique (quarte juste, 1.333) */
+  --step--1: 0.875rem;
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: 1.333rem;
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 1.777rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 2.369rem);
+  --step-4: clamp(2.6rem, 1.6rem + 5vw, 4.2rem);
+
+  --measure: 68ch;
+  --wide: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius: 0.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --abyss: #eef5f6;
+  --deep: #ffffff;
+  --current: #c9dde2;
+  --foam: #0b2a3b;
+  --silt: #3e5f6d;
+  --signal: #0b6b7c;
+  --signal-ink: #ffffff;
+  --glow: rgba(11, 107, 124, 0.1);
+  --field-particle: 11, 107, 124;
+  --field-ray: 120, 190, 205;
+  --veil: rgba(238, 245, 246, 0.8);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --abyss: #eef5f6;
+    --deep: #ffffff;
+    --current: #c9dde2;
+    --foam: #0b2a3b;
+    --silt: #3e5f6d;
+    --signal: #0b6b7c;
+    --signal-ink: #ffffff;
+    --glow: rgba(11, 107, 124, 0.1);
+    --field-particle: 11, 107, 124;
+    --field-ray: 120, 190, 205;
+    --veil: rgba(238, 245, 246, 0.8);
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--abyss);
+  color: var(--foam);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: var(--step-4); font-weight: 400; letter-spacing: -0.025em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); font-family: var(--font-body); font-weight: 650; letter-spacing: 0; line-height: 1.35; }
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+p { text-wrap: pretty; }
+
+a {
+  color: var(--signal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Mise en page ──────────────────────────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+main {
+  flex: 1;
+}
+
+.page-head {
+  padding-block: clamp(3rem, 8vw, 6rem) 2rem;
+}
+.page-head p {
+  color: var(--silt);
+  font-size: var(--step-1);
+  max-width: 50ch;
+}
+
+.section {
+  padding-block: 2.5rem;
+}
+.section + .section {
+  border-top: 1px solid var(--current);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+.prose :where(h2) {
+  font-size: var(--step-2);
+  margin-top: 2em;
+}
+.prose :where(li) + li {
+  margin-top: 0.35em;
+}
+
+/* Panneau légèrement opaque : garantit le contraste du texte au-dessus du fond animé */
+.panel {
+  background: var(--veil);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--current);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.muted {
+  color: var(--silt);
+}
+
+/* ── Boutons ───────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.6em 1.15em;
+  border-radius: 999px;
+  border: 1px solid var(--signal);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--signal);
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn:hover {
+  background: var(--glow);
+}
+.btn--solid {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+.btn--solid:hover {
+  background: color-mix(in oklab, var(--signal) 85%, var(--foam));
+}
+.btn svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Étiquette (type de publication, tag d’activité) */
+.chip {
+  display: inline-block;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  border: 1px solid var(--current);
+  color: var(--silt);
+  white-space: nowrap;
+}
+.chip--signal {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* Liste « année → éléments » (publications, activités) */
+.year-group {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--current);
+}
+.year-group > h2,
+.year-group > h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  color: var(--silt);
+  margin: 0;
+  line-height: 1.2;
+}
+.year-group > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+@media (max-width: 40rem) {
+  .year-group {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  #ocean-field {
+    display: none !important;
+  }
+  .panel {
+    backdrop-filter: none;
+    border: 0;
+    padding: 0;
+  }
+}

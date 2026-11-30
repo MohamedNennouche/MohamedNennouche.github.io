@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Timeline from '../components/Timeline.astro';
+import PubItem from '../components/PubItem.astro';
+import Icon from '../components/Icon.astro';
+import Contacts from '../components/Contacts.astro';
+import { site } from '../lib/site';
+import { getEducation, getExperience, publications } from '../lib/content';
+import { useT, tr, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const education = await getEducation();
+const experience = await getExperience();
+const lead =
+  lang === 'fr'
+    ? 'Version web de mon CV. La version PDF est générée à partir de la même source LaTeX à chaque mise à jour du site.'
+    : 'Web version of my CV. The PDF is rebuilt from the LaTeX source every time the site is updated.';
+---
+<Base lang={lang} route="cv" title={t('nav.cv')} description={lead}>
+  <PageHead title={t('nav.cv')} lead={lead}>
+    <div class="downloads">
+      <a class="btn btn--solid" href={site.cv[lang]} download hreflang={lang}>
+        <Icon name="download" />{lang === 'fr' ? t('cv.downloadFr') : t('cv.downloadEn')}
+      </a>
+      <a class="btn" href={site.cv[lang === 'fr' ? 'en' : 'fr']} download hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'}>
+        <Icon name="download" />{lang === 'fr' ? t('cv.downloadEn') : t('cv.downloadFr')}
+      </a>
+    </div>
+  </PageHead>
+
+  <div class="wrap cv">
+    <section class="section" aria-labelledby="cv-contact">
+      <h2 id="cv-contact" class="visually-hidden">{t('contact.title')}</h2>
+      <Contacts lang={lang} />
+    </section>
+    <section class="section" aria-labelledby="cv-interests">
+      <h2 id="cv-interests">{t('home.interests')}</h2>
+      <p>{site.interests.map((i) => tr(i, lang)).join(' / ')}</p>
+    </section>
+    <section class="section" aria-labelledby="cv-education">
+      <h2 id="cv-education">{t('path.education')}</h2>
+      <Timeline items={education} lang={lang} />
+    </section>
+    <section class="section" aria-labelledby="cv-experience">
+      <h2 id="cv-experience">{t('path.experience')}</h2>
+      <Timeline items={experience} lang={lang} />
+    </section>
+    <section class="section" aria-labelledby="cv-skills">
+      <h2 id="cv-skills">{t('cv.skills')}</h2>
+      <dl class="skills">
+        {
+          site.skills.map((s) => (
+            <div>
+              <dt>{tr(s.label, lang)}</dt>
+              <dd>{s.items.map((i) => tr(i, lang)).join(', ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+    <section class="section" aria-labelledby="cv-pubs">
+      <h2 id="cv-pubs">{t('nav.publications')}</h2>
+      <ul class="pubs">{publications.map((p) => <li><PubItem pub={p} lang={lang} /></li>)}</ul>
+    </section>
+    <section class="section" aria-labelledby="cv-review">
+      <h2 id="cv-review">{t('pub.reviewing')}</h2>
+      <dl class="skills">
+        <div><dt>{t('pub.reviewing.journals')}</dt><dd lang="en">{site.reviewing.journals.join(', ')}</dd></div>
+        <div><dt>{t('pub.reviewing.conferences')}</dt><dd lang="en">{site.reviewing.conferences.join(', ')}</dd></div>
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .cv h2 {
+    font-size: var(--step-2);
+  }
+  .skills {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .skills dt {
+    font-weight: 650;
+  }
+  .skills dd {
+    margin: 0;
+    color: var(--silt);
+  }
+  .pubs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

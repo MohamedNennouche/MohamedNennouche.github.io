@@ -1,0 +1,94 @@
+---
+import type { Publication } from '../lib/site';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props { pub: Publication; lang: Lang; headingLevel?: 'h3' | 'h4' }
+const { pub, lang, headingLevel: H = 'h3' } = Astro.props;
+const t = useT(lang);
+const details = [
+  pub.venue,
+  pub.volume && `vol. ${pub.volume}`,
+  pub.issue && `no. ${pub.issue}`,
+  pub.pages && (pub.pages.includes('-') ? `pp. ${pub.pages}` : `art. ${pub.pages}`),
+].filter(Boolean);
+const isMe = (a: string) => /nennouche/i.test(a);
+---
+<article class="pub" lang="en">
+  <p class="chips" lang={lang}>
+    <span class="chip">{t(`pub.type.${pub.type}`)}</span>
+    {pub.status === 'submitted' && <span class="chip chip--signal">{t('pub.submitted')}</span>}
+    {pub.note && <span class="chip chip--signal">{pub.note}</span>}
+  </p>
+  <H class="title">
+    {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
+  </H>
+  {
+    pub.authors.length > 0 && (
+      <p class="authors">
+        {pub.authors.map((a, i) => (
+          <>
+            {isMe(a) ? <strong>{a}</strong> : a}
+            {i < pub.authors.length - 1 && ', '}
+          </>
+        ))}
+      </p>
+    )
+  }
+  {details.length > 0 && <p class="venue">{details.join(', ')}</p>}
+  <p class="links" lang={lang}>
+    {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI<span class="visually-hidden"> {pub.doi}</span></a>}
+    {pub.hal && <a href={`https://hal.science/${pub.hal}`}>HAL<span class="visually-hidden"> {pub.hal}</span></a>}
+    {pub.pdf && <a href={pub.pdf}>{t('pub.pdf')}<span class="visually-hidden">, {pub.title}</span></a>}
+  </p>
+</article>
+
+<style>
+  .pub {
+    max-width: var(--measure);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.4rem;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 0.35rem;
+  }
+  .title a {
+    color: var(--foam);
+    text-decoration-color: var(--signal);
+  }
+  .title a:hover {
+    color: var(--signal);
+  }
+  .authors,
+  .venue {
+    margin: 0;
+    color: var(--silt);
+    font-size: 0.95rem;
+  }
+  .authors strong {
+    color: var(--foam);
+    font-weight: 650;
+  }
+  .venue {
+    font-style: italic;
+  }
+  .links {
+    display: flex;
+    gap: 1rem;
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+  }
+</style>

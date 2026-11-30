@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Timeline from '../components/Timeline.astro';
+import { getEducation, getExperience } from '../lib/content';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const education = await getEducation();
+const experience = await getExperience();
+const lead =
+  lang === 'fr'
+    ? 'Ingénieur de l’École Nationale Polytechnique d’Alger et docteur de Centrale Méditerranée : formation et expériences.'
+    : 'Engineer from École Nationale Polytechnique (Algiers) and Ph.D. from Centrale Méditerranée: education and experience.';
+---
+<Base lang={lang} route="path" title={t('nav.path')} description={lead}>
+  <PageHead title={t('nav.path')} lead={lead} />
+  <div class="wrap">
+    <section class="section" aria-labelledby="education">
+      <h2 id="education">{t('path.education')}</h2>
+      <Timeline items={education} lang={lang} />
+    </section>
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">{t('path.experience')}</h2>
+      <Timeline items={experience} lang={lang} />
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES, UI } from '../i18n/ui';
+---
+<Base lang="fr" title={UI.fr['notFound.title']} description={UI.fr['notFound.text']}>
+  <section class="wrap page-head">
+    <h1>{UI.fr['notFound.title']}</h1>
+    <p>{UI.fr['notFound.text']}</p>
+    <p><a class="btn btn--solid" href={ROUTES.home.fr}>{UI.fr['notFound.back']}</a></p>
+    <div lang="en" class="en">
+      <h2>{UI.en['notFound.title']}</h2>
+      <p>{UI.en['notFound.text']}</p>
+      <p><a class="btn" href={ROUTES.home.en}>{UI.en['notFound.back']}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .en {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--current);
+  }
+</style>

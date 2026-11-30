@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# IDENTITÉ ET LIENS — affichés en page d'accueil, dans le pied de page et
+# dans les données structurées (SEO). Laisser une valeur vide ("") la masque.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Mohamed Nennouche
+honorific: Dr
+title:
+  fr: Chercheur post-doctorant
+  en: Postdoctoral Researcher
+affiliation:
+  name:
+    fr: Laboratoire d'Informatique et des Systèmes (LIS, UMR 7020)
+    en: Laboratory of Computer Science and Systems (LIS, UMR 7020)
+  url: https://www.lis-lab.fr
+university:
+  name:
+    fr: Aix-Marseille Université
+    en: Aix-Marseille University
+  url: https://www.univ-amu.fr
+location: Marseille, France
+tagline:
+  fr: Communications optiques sans fil, communications sémantiques et IA pour les systèmes sous-marins et aériens.
+  en: Optical wireless communications, semantic communications and AI for underwater and aerial systems.
+
+# TODO : renseigner votre adresse professionnelle (AMU / LIS).
+email: ""
+
+links:
+  linkedin: https://www.linkedin.com/in/mohamed-nennouche/
+  scholar: https://scholar.google.com/citations?user=-TcE8xkAAAAJ
+  researchgate: https://www.researchgate.net/profile/Mohamed-Nennouche
+  github: https://github.com/MohamedNennouche
+  hal: https://hal.science/search/index/?q=authIdHal_s:mohamed-nennouche
+  orcid: ""   # TODO : https://orcid.org/0000-0000-0000-0000
+
+# Thématiques de recherche (page d'accueil et CV).
+interests:
+  - fr: Communications sémantiques
+    en: Semantic communications
+  - fr: Communications optiques sans fil (OWC)
+    en: Optical wireless communications (OWC)
+  - fr: Apprentissage profond pour le traitement du signal et la théorie de l'information
+    en: Deep learning for signal processing and information theory
+  - fr: IA pour les réseaux de télécommunications
+    en: AI for telecommunication networks
+  - fr: Sécurité des communications sans fil
+    en: Wireless communication security
+
+# Compétences (page CV).
+skills:
+  - label: { fr: Langages de programmation, en: Programming languages }
+    items: [Python, C, C++, SQL, Bash, VHDL, Matlab, LaTeX, Arduino, Mbed]
+  - label: { fr: Bibliothèques, en: Libraries }
+    items: [PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, SciPy, OpenCV, SymPy]
+  - label: { fr: Outils et bases de données, en: Tools and databases }
+    items: [GNU Radio, Git, PostgreSQL, MySQL, SQLite, Spark]
+  - label: { fr: Plateformes, en: Platforms }
+    items: [Linux, Windows, WSL, Arduino, Raspberry Pi, AWS, GCP]
+  - label: { fr: Compétences transversales, en: Soft skills }
+    items:
+      - { fr: Leadership, en: Leadership }
+      - { fr: Gestion de projet, en: Project management }
+      - { fr: Rédaction scientifique, en: Scientific writing }
+      - { fr: Prise de parole en public, en: Public speaking }
+      - { fr: Gestion du temps, en: Time management }
+
+# Activités d'évaluation (page Publications et CV).
+reviewing:
+  journals:
+    - IEEE Wireless Communications Letters
+    - IEEE Transactions on Communications
+    - IEEE/Optica Journal of Lightwave Technology
+    - Journal of the Optical Society of America A
+  conferences:
+    - IEEE ICC 2025
+    - IEEE GLOBECOM 2025
+    - IEEE GLOBECOM 2026
+
+# Fichiers PDF du CV (générés automatiquement depuis cv/*.tex).
+cv:
+  fr: /cv/CV-Mohamed-Nennouche-FR.pdf
+  en: /cv/CV-Mohamed-Nennouche-EN.pdf

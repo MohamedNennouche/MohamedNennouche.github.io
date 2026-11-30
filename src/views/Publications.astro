@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PubItem from '../components/PubItem.astro';
+import FilterBar from '../components/FilterBar.astro';
+import { site } from '../lib/site';
+import { publications, pubDate, groupByYear } from '../lib/content';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const filterOf = (p: (typeof publications)[number]) => (p.status === 'submitted' ? 'submitted' : p.type);
+const counts = new Map<string, number>();
+for (const p of publications) counts.set(filterOf(p), (counts.get(filterOf(p)) ?? 0) + 1);
+const order = ['journal', 'conference', 'chapter', 'book', 'thesis', 'preprint', 'other', 'submitted'];
+const options = order
+  .filter((v) => counts.has(v))
+  .map((v) => ({
+    value: v,
+    label: v === 'submitted' ? t('pub.submitted') : t(`pub.type.${v as 'journal'}`),
+    count: counts.get(v)!,
+  }));
+const groups = groupByYear(publications, pubDate);
+const lead =
+  lang === 'fr'
+    ? 'Articles de revues, communications en conférences, thèse et manuscrits soumis. La liste se met à jour automatiquement depuis HAL et CrossRef.'
+    : 'Journal articles, conference papers, thesis and submitted manuscripts. The list updates automatically from HAL and CrossRef.';
+
+const jsonLd = publications.map((p) => ({
+  '@context': 'https://schema.org',
+  '@type': p.type === 'thesis' ? 'Thesis' : 'ScholarlyArticle',
+  headline: p.title,
+  name: p.title,
+  author: p.authors.map((name) => ({ '@type': 'Person', name })),
+  datePublished: p.date,
+  ...(p.venue && { isPartOf: { '@type': 'Periodical', name: p.venue } }),
+  ...(p.doi && { identifier: `https://doi.org/${p.doi}`, sameAs: `https://doi.org/${p.doi}` }),
+  ...(p.url && { url: p.url }),
+}));
+---
+<Base lang={lang} route="publications" title={t('nav.publications')} description={lead} jsonLd={jsonLd}>
+  <PageHead title={t('nav.publications')} lead={lead} />
+  <div class="wrap">
+    <FilterBar lang={lang} target="pub-list" total={publications.length} options={options} />
+    <div id="pub-list">
+      {
+        groups.map(([year, pubs]) => (
+          <section class="year-group" data-group aria-labelledby={`y${year}`}>
+            <h2 id={`y${year}`}>{year}</h2>
+            <ul>
+              {pubs.map((p) => (
+                <li data-filter={filterOf(p)}>
+                  <PubItem pub={p} lang={lang} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="section reviewing" aria-labelledby="reviewing">
+      <h2 id="reviewing">{t('pub.reviewing')}</h2>
+      <div class="cols">
+        <div>
+          <h3>{t('pub.reviewing.journals')}</h3>
+          <ul lang="en">{site.reviewing.journals.map((j) => <li><i>{j}</i></li>)}</ul>
+        </div>
+        <div>
+          <h3>{t('pub.reviewing.conferences')}</h3>
+          <ul lang="en">{site.reviewing.conferences.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .reviewing {
+    margin-top: 2rem;
+    border-top: 1px solid var(--current);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem 3rem;
+  }
+  .cols ul {
+    padding-left: 1.1rem;
+    color: var(--silt);
+  }
+  .cols li::marker {
+    color: var(--signal);
+  }
+</style>

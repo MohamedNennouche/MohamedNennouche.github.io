@@ -1,0 +1,394 @@
+%------------------------
+% Resume Template
+% Author : Mohamed Nennouche
+% Github : https://github.com/MohamedNennouche
+% License : MIT
+%------------------------
+
+% Phone number: read from cv/private.tex (not versioned, absent in CI),
+% so the website PDFs never show it; local builds do.
+
+\documentclass[a4paper,20pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx} % <--- ADDED THIS PACKAGE FOR THE PHOTO
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.530in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.45in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{rm}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-10pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeItemWithoutTitle}[1]{
+  \item\small{
+    {\vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{#4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-3pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-----------------------------
+%%%%%%  CV STARTS HERE  %%%%%%
+
+\begin{document}
+
+%----------HEADING-----------------
+% MODIFIED SECTION START
+\noindent
+% \begin{minipage}[c]{0.15\textwidth} % Width of the photo area
+%     \includegraphics[width=\linewidth]{photo.jpg} % <--- REPLACE 'photo.jpg' WITH YOUR IMAGE FILENAME
+% \end{minipage}%
+% \hfill
+\begin{minipage}[c]{\textwidth} % Width of the text area 0.83 with photo
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{{\LARGE Mohamed Nennouche, PhD}} & Email: \href{mailto:moohaameed.nennouche@gmail.com}{moohaameed.nennouche@gmail.com}\\
+      \href{https://www.linkedin.com/in/mohamed-nennouche/}{LinkedIn: mohamed-nennouche} & \IfFileExists{private.tex}{\input{private.tex}}{} \\
+      \href{https://scholar.google.com/citations?user=-TcE8xkAAAAJ&hl=en}{Google Scholar} / \href{https://www.researchgate.net/profile/Mohamed-Nennouche/research}{ResearchGate} \\
+    \end{tabular*}
+\end{minipage}
+% MODIFIED SECTION END
+
+%-----------EDUCATION-----------------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Centrale Méditerranée - LIS (UMR 7020)}{Marseille, France}
+      {Ph.D. - Underwater Optical Wireless Communications}{February 2023 - November 2025}
+      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{Research areas:} Underwater optical communications, machine learning, deep learning, signal processing, signal modulation and demodulation, channel modeling, semantic communications.}}}
+      {\scriptsize \footnotesize{\newline{}\textbf{Summary:} This thesis addressed two main use cases in the context of underwater and water-to-air optical wireless communications. 1) Development of advanced statistical approaches for modeling complex optical channels (e.g., the direct water-to-air link), resulting in realistic and robust simulation frameworks. 2) Novel integration of artificial intelligence into high-data-rate underwater optical communications, including the implementation of classical machine learning algorithms and the development of state-of-the-art semantic communication models.}}
+    \resumeSubheading
+      {École Nationale Polytechnique}{Algiers, Algeria}
+      {State Engineering Degree - Electronics -  17.5/20}{September 2019 - July 2022}
+      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{Coursework:} Analog and digital electronics, embedded systems, embedded programming (C/C++), telecommunications, advanced signal processing, image processing, machine learning.}}}
+    \resumeSubheading
+      {École Nationale Polytechnique}{Algiers, Algeria}
+      {Master's Degree - Signals and Telecommunications -  17/20}{September 2019 - July 2022}
+      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{Coursework:} Telecommunications, antennas and array processing, embedded programming, machine learning.}}}
+    \resumeSubheading
+      {École Nationale Polytechnique}{Algiers, Algeria}
+      {Preparatory Classes for the Grandes Écoles (CPGE)}{September 2017 - July 2019}
+      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{Coursework:} Calculus, Algebra, Mechanics, Chemistry, Electromagnetism, Fluid Mechanics, Computer Science.}}}
+      {\scriptsize \footnotesize{\newline{}\textbf{Key achievements:} Ranked 4th out of 350 (top 1.4\%) throughout both years of preparatory classes, then 5th out of 1,080 (top 0.5\%) in the national competitive examination for admission to engineering schools.}}
+  \resumeSubHeadingListEnd
+
+\vspace{-5pt}
+\section{Research Interests}
+\begin{description}[font=$\bullet$]
+  \item Semantic Communications / Optical Wireless Communications (OWC) / Deep Learning for Signal Processing and Information Theory / Artificial Intelligence for Telecommunication Networks / Wireless Communication Security.
+\end{description}
+
+\vspace{-5pt}
+\section{Skills}
+  \resumeSubHeadingListStart
+    \resumeSubItem{Programming languages}{Python, C, C++, SQL, Bash, VHDL, Matlab, LaTeX, Arduino, Mbed}
+    \resumeSubItem{Libraries}{PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, SciPy, OpenCV, SymPy}
+    \resumeSubItem{Tools and databases}{GNU Radio, Git, PostgreSQL, MySQL, SQLite, Spark}
+    \resumeSubItem{Platforms}{Linux, Windows, WSL, Arduino, Raspberry Pi, AWS, GCP}
+    \resumeSubItem{Soft skills}{Leadership, Project management, Scientific writing, Public speaking, Time management}
+  \resumeSubHeadingListEnd
+
+\vspace{-5pt}
+
+\section{Research and Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading{Aix-Marseille University - LIS (UMR 7020)}{On site}
+    {Postdoctoral Researcher}{June 2026 - present}
+      \resumeItemListStart
+      \resumeItem{Role}
+        {Postdoctoral researcher at the Laboratory of Computer Science and Systems (LIS) within the \textbf{PEGASE} project (Generic Experimental Platform for Learning Autonomous Behaviors of Naval Drone Systems), funded by the French Defence Procurement Agency (\textbf{DGA}). Leading the development of a high-fidelity digital twin aimed at establishing robust communication and control architectures for multi-domain platforms (UUVs, USVs and UAVs), enabling fully autonomous missions.}
+      \resumeItem{Tools and skills}
+        {Digital twin, High-fidelity simulation, Deep reinforcement learning}
+    \resumeItemListEnd
+
+%     \resumeSubheading{Transition period}{}
+% {No professional activity}{May 2026}
+%   \resumeItemListStart
+%   \resumeItem{Situation}
+%     {Transition period between the end of the research engineer contract (Centrale Méditerranée - LIS, April 2026) and the start of the postdoctoral position (Aix-Marseille University - LIS, June 2026).}
+%   \resumeItemListEnd
+
+  \resumeSubheading{Aix-Marseille University}{On site}
+    {Lecturer (Teaching Fellow)}{January 2025 - April 2026}
+      \resumeItemListStart
+      \resumeItem{Role}
+        {As a teaching fellow at Aix-Marseille University, I teach at the IUT (Networks and Telecommunications department) and at Polytech Marseille. At the IUT, I am in charge of the ``Telecommunications Physics'' module for second-year students (electromagnetic waves, transmission-line propagation, impedance matching) and lead the laboratory sessions of the ``Signals and Systems for Transmission'' module (first year). At Polytech Marseille, I lead tutorials and laboratory sessions in algorithmics and introductory programming for first-year engineering students.}
+      \resumeItem{Courses and labs}
+        {Lectures: Telecommunications Physics / Tutorials \& labs: Signals and Systems for Transmission, Algorithmics, Introduction to Programming (C language).}
+      \resumeItem{Tools and skills}
+        {Digital communications, High-frequency systems, Smith chart, Filters, Matlab, C language, Algorithmics}
+    \resumeItemListEnd
+
+      \resumeSubheading{Centrale Méditerranée}{On site}
+    {Lecturer (Teaching Fellow)}{September 2023 - April 2026}
+      \resumeItemListStart
+      \resumeItem{Role}
+        {I teach at École Centrale Méditerranée as a teaching fellow, mainly through laboratory sessions and seminars on digital communications, the Internet of Things (IoT), 5G/6G and signal processing, supervising third- and fourth-year engineering students.}
+        \resumeItem{Seminars and courses}
+          {Seminar: Optical Wireless Communications in Today's World / Training course: IoT for Smart Buildings with MQTT}
+        \resumeItem{Tools and skills}
+          {JavaScript, Node.js, MQTT, LoRa, Optical communications, Teaching, Wireless communications, Public speaking}
+      \resumeItemListEnd
+
+      \resumeSubheading{Centrale Méditerranée - LIS (UMR 7020)}{On site}
+    {Research Engineer (Full-time)}{December 2025 - April 2026}
+      \resumeItemListStart
+        \resumeItem{Topic: Research on optical wireless communications and semantic systems}
+          {Building on my doctoral work, I conducted research focused mainly on optical wireless communications and semantic communications for underwater and satellite systems, while actively co-authoring scientific papers with several national and international academic partners.}
+        \resumeItem{Technologies and tools}
+          {Optical communications, Advanced signal processing, Semantic communications, Deep learning for telecommunications, Python}
+      \resumeItemListEnd
+
+        \resumeSubheading{Centrale Méditerranée - LIS (UMR 7020)}{On site}
+    {Ph.D. Candidate (Full-time)}{February 2023 - November 2025}
+      \resumeItemListStart
+        \resumeItem{Topic: Optical Wireless Communication for Underwater Data Collection: Channel Modeling and Integration of Artificial Intelligence}
+          {I independently led two major research directions. First, in underwater and water-to-air optical communication, I proposed a realistic channel model suited to data collection by underwater sensor networks. Second, regarding the integration of AI into high-data-rate underwater links, I implemented machine learning algorithms for signal detection and developed pioneering work on the semantic transmission of underwater images.}
+        \resumeItem{Technologies and tools}
+          {Optical communications, Advanced signal processing, Hybrid telecommunications, Deep learning for telecommunications, Unsupervised learning, Channel coding, Python}
+      \resumeItemListEnd
+
+  \resumeSubheading{DICE Laboratory - Aalto University (Finland)}{On site}
+  {Visiting Researcher / Ph.D. Candidate (Full-time)}{May 2024 - June 2024}
+    \resumeItemListStart
+      \resumeItem{Role}
+        {Short-Term Scientific Mission (STSM) funded by COST Action NEWFOCUS CA19111, under the supervision of Dr.\ Alexis Dowhuszko in the Visible Light Communication (VLC) laboratory. Designed an experimental setup to collect VLC data emulating sea-to-aircraft links. Developed and applied \textbf{machine learning}-based signal detection methods, empirically demonstrating their superior performance over traditional maximum-likelihood detection techniques.}
+        \resumeItem{Tools and skills}
+        {Optical communications, VLC, Advanced signal processing, GNU Radio, Machine learning, Deep learning, Python}
+    \resumeItemListEnd
+
+
+    \resumeSubheading{Decathlon}{On site}
+    {Data Analyst (Full-time)}{July 2022 - January 2023}
+      \resumeItemListStart
+        \resumeItem{Role}
+          {I led the data team and drove its projects, leveraging the various data sources of Decathlon El Djazair (databases, APIs, flat files, etc.) to design analyses and dashboards supporting strategic decision-making.}
+          \resumeItem{Technologies and tools}
+          {Python, SQL, PostgreSQL, AWS S3, AWS Redshift, AWS QuickSight, GCP, Google Data Studio, Excel}
+      \resumeItemListEnd
+    \resumeSubheading{Université Paris-Saclay - SATIE (UMR 8029)}{On site}
+    {Research Intern (Full-time)}{September 2021 -  November 2021}
+      \resumeItemListStart
+        \resumeItem{Role}
+          {During this internship, I was responsible for the study and complete development of a fully instrumented water rocket, using the Mbed development environment.}
+        \resumeItem{Technologies and tools}{C, C++, Mbed}
+      \resumeItemListEnd
+%\vspace{-5pt}
+    \resumeSubheading{École 3/4}{Remote}
+    {Organic Chemistry Instructor (Part-time)}{September 2019 -  July 2021}
+      \resumeItemListStart
+        \resumeItem{Role}
+          {I was in charge of the organic chemistry module at École 3/4, preparing second-year preparatory-class (CPGE) students for the national competitive examinations for admission to engineering schools.}
+        \resumeItem{Impact}{Course attended by more than 250 students, with a 100\% pass rate in the final examination.}
+      \resumeItemListEnd
+    \resumeSubheading
+    {Bomare Company}{On site}
+    {Engineering Intern (Full-time)}{March 2021 -  April 2021 and July 2021 -  September 2021}
+      \resumeItemListStart
+        \resumeItem{Role}
+          {I completed two internships at Bomare within the industrial projects department: the first was a company-discovery internship, the second a hands-on internship in which I was directly involved in the design and implementation of an embedded systems project.}
+        \resumeItem{Technologies and tools}{C, C++, Arduino, ESP32}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+  \vspace{-5pt}
+
+  \section{Talks and Seminars}
+    \resumeSubHeadingListStart
+    \resumeSubheading{Webinar}{Remote}
+      {Algiers, Algeria}{March 2026}
+        \resumeItemListStart
+        \resumeItem{Title}
+          {Satellite Communication Systems and Their Engineering Principles}
+          \resumeItem{Abstract}
+            {I gave a talk on satellite optical communications for the IEEE AESS Student Chapter of École Nationale Polytechnique, as part of its webinar series dedicated to space and satellites.}
+        \resumeItemListEnd
+
+    \resumeSubheading{Round Table / Expert Panel}{Remote}
+      {IIT Indore, India}{December 2025}
+        \resumeItemListStart
+        \resumeItem{Title}
+          {Challenges for Natural Disaster Management}
+          \resumeItem{Abstract}
+            {I took part, alongside other experts, in a panel discussion on the challenges of natural disaster management, highlighting the benefits of optical wireless transmission in such scenarios.}
+        \resumeItemListEnd
+
+    \resumeSubheading{CommNet 2025 Conference}{On site}
+      {Rabat, Morocco}{December 2025}
+        \resumeItemListStart
+        \resumeItem{Title}
+          {Semantic Underwater Optical Wireless Communication Using Variational Autoencoders.}
+          \resumeItem{Abstract}
+            {I presented our published research exploring generative semantic communication applied to underwater optical wireless communication systems.}
+        \resumeItemListEnd
+
+    \resumeSubheading{CSNDSP 2024 Conference}{On site}
+      {Sapienza University, Rome, Italy}{July 2024}
+        \resumeItemListStart
+        \resumeItem{Title}
+          {Application of Machine Learning to Signal Detection in Underwater Wireless Optical Communication Links.}
+          \resumeItem{Abstract}
+            {I presented our paper on the use of machine learning algorithms for signal detection and demodulation in underwater optical wireless transmission links.}
+        \resumeItemListEnd
+
+        \resumeSubheading{Working Group Meeting (WG/MC) - COST Action NEWFOCUS CA19111}{On site}
+      {Stockholm, Sweden}{July 2024}
+        \resumeItemListStart
+        \resumeItem{Title}
+          {Experimental Evaluation of ML-based Signal Detection Algorithms for Multi-Level Modulation Techniques in a VLC Link}
+          \resumeItem{Abstract}
+            {I presented the results obtained during my Short-Term Scientific Mission (STSM) at Aalto University, together with our plans for publishing these findings.}
+        \resumeItemListEnd
+
+        \resumeSubheading{4th Training School - COST Action NEWFOCUS CA19111}{On site}
+      {Madrid, Spain}{April 2024}
+        \resumeItemListStart
+        \resumeItem{Title}
+          {Artificial Intelligence for Underwater Wireless Optical Communications (UWOC) systems}
+          \resumeItem{Abstract}
+            {I gave a brief overview of the state of the art in the use of artificial intelligence for underwater optical wireless communications and outlined several directions for future work.}
+        \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+\vspace{-5pt}
+\section{Outreach, Service and Training}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+    {Polytechnic Algiers Community (PAC)}{Remote}{Volunteer work}{September 2022 - Present}
+    \resumeItemListStart
+    \resumeItem{Alumni Doctoral Directory (PAD)}
+    {Contributed to the design of the first edition of the PAD, a collection of testimonies from École Nationale Polytechnique alumni who pursued research careers, and to the preparation of its second edition.}
+
+    \resumeItem{Science podcast}
+    {Hosted several episodes of the association's science podcast, which showcases the research of the School's graduates working in academia.}
+    \resumeItemListEnd
+    \vspace{5pt}
+
+    \resumeSubheading
+    {4th Training School of COST Action CA19111 NEWFOCUS}{Madrid, Spain}
+    {Participation in this international training school on optical wireless communications.}{April 2024}
+    \vspace{5pt}
+    \resumeSubheading
+    {Micro Club - University of Science and Technology Houari Boumediene}{Remote}
+    {Taught an online introductory course on Deep Learning for robotics with Python.}{March 2024}
+    \resumeSubheading
+    {``13 Minutes of Young Researchers'' - Aix-Marseille University}{Marseille, France}
+    {Presented my research related to the protection of the underwater environment.}{November 2023}
+    \vspace{5pt}
+    \resumeSubheading
+    {Vision \& Innovation Club - École Nationale Polytechnique}{Remote}{Volunteer work}{November 2019 - September 2022}
+    \resumeItemListStart
+    \resumeItem{September 2022}
+    {Delivered a 3-day online training course: Introduction to Python for Machine Learning.}
+    \resumeItem{December 2020 - December 2021}
+    {Head of the club's finance, logistics and external relations department.}
+    \resumeItem{September 2020 - November 2021}
+    {Head of the E-lab, the club's mechatronics laboratory within the Electronics department.}
+    \resumeItem{November 2019 - December 2020}
+    {Member of the finance, logistics and external relations department.}
+    \resumeItemListEnd
+    \vspace{5pt}
+  \resumeSubHeadingListEnd
+
+\vspace{-5pt}
+\section{International Scientific Networks}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+    {COST Action CA19111 --- NEWFOCUS}{}{European scientific cooperation network}{September 2023 -- September 2024}
+    \resumeItemListStart
+    \resumeItem{Competitively funded research mobility}
+    {Awarded a Short-Term Scientific Mission grant by the Action, carried out at Aalto University (Espoo, Finland) under the supervision of Dr.\ Alexis A. Dowhuszko in June 2024. Designed and implemented a visible-light optical communication testbed emulating sea-to-aircraft links, and evaluated machine-learning-based signal detection methods. This mobility initiated a still-active collaboration and several co-authored publications.}
+    \resumeItem{Participation in the network's scientific activities}
+    {Presented the results of this mission at the Action's 4\textsuperscript{th} workshop, held jointly with its 9\textsuperscript{th} Management Committee meeting (KTH, Stockholm, July 2024). Attended the Action's 4\textsuperscript{th} training school (Universidad Carlos III de Madrid, April 2024), with a talk on artificial intelligence for underwater optical wireless communications.}
+    \resumeItemListEnd
+    \vspace{5pt}
+    \resumeSubheading
+    {Quantum Key Distribution Special Interest Group (QKD-SIG)}{}{International research group}{September 2026 -- present}
+    \resumeItemListStart
+    \resumeItem{Working group member}
+    {Group bringing together several European universities (France, Finland, Germany, Portugal, Serbia, Cyprus), coordinated by Dr.\ Alexis A. Dowhuszko (Aalto University) and Dr.\ Vasilis Papanikolaou (Friedrich-Alexander-Universität Erlangen-Nürnberg). Its work focuses on quantum key distribution and aims to structure scientific exchanges and collaborations leading to publications in international journals and conferences.}
+    \resumeItemListEnd
+    \vspace{5pt}
+  \resumeSubHeadingListEnd
+\vspace{-5pt}
+\section{Publications and Peer Review}
+  \resumeSubHeadingListStart
+  \resumeSubItem{Peer-reviewed international journal articles}{
+    \begin{itemize}
+      \item \textbf{M. Nennouche}, M. A. Khalighi, A. A. Dowhuszko, and D. Merad, ``End-to-End Optical Propagation Modeling for Water-to-Air Channels Under Sea Surface and UAV Effects,'' \textit{IEEE Photonics Journal}, vol.~18, no.~3, Art. no.~7301222, Jun. 2026 (\href{https://doi.org/10.1109/JPHOT.2026.3691676}{DOI}).
+    \end{itemize}
+  }
+  \vspace{2pt}
+  \resumeSubItem{Peer-reviewed international conference papers}{
+    \begin{itemize}
+      \item \textbf{M. Nennouche}, M. A. Khalighi, A. A. Dowhuszko, D. Merad, and J.-M. Bo\"i, ``Application of Machine Learning to Signal Detection in Underwater Wireless Optical Communication Links,'' in \textit{Proc. 14th International Symposium on Communication Systems, Networks and Digital Signal Processing (CSNDSP)}, IEEE, 2024, pp.~534--538 (\href{https://doi.org/10.1109/CSNDSP60683.2024.10636416}{DOI}).
+      \item \textbf{M. Nennouche}, M. A. Khalighi, A. A. Dowhuszko, and D. Merad, ``Semantic Underwater Optical Wireless Communication Using Variational Autoencoders,'' in \textit{Proc. 8th International Conference on Advanced Communication Technologies and Networking (CommNet)}, IEEE, 2025, pp.~1--7 (\href{https://doi.org/10.1109/CommNet68224.2025.11288833}{DOI}).
+    \end{itemize}
+  }
+  \vspace{2pt}
+  \resumeSubItem{Submitted manuscripts, under review}{
+    \begin{itemize}
+      \item \textbf{M. Nennouche} \textit{et al.}, ``Enabling Intelligence in the Deep: A Comprehensive Survey of Semantic Communications for Underwater Wireless Systems,'' submitted to \textit{Proceedings of the IEEE} (\href{https://hal.science/hal-05665330}{preprint}).
+      \item \textbf{M. Nennouche} \textit{et al.}, ``Statistical Characterization of Wind-Induced Beam Refraction in Water-to-Air Optical Channels,'' submitted to \textit{IEEE Wireless Communications Letters} (\href{https://doi.org/10.48550/arXiv.2605.22861}{preprint}).
+    \end{itemize}
+  }
+  \vspace{2pt}
+  \resumeSubItem{Peer review}{
+    \begin{itemize}
+      \item \textbf{International journals:} \textit{IEEE Wireless Communications Letters}, \textit{IEEE Transactions on Communications}, \textit{IEEE/Optica Journal of Lightwave Technology}, \textit{Journal of the Optical Society of America A}.
+      \item \textbf{International conferences:} IEEE ICC 2025, IEEE GLOBECOM 2025, IEEE GLOBECOM 2026.
+    \end{itemize}
+  }
+  \resumeSubHeadingListEnd
+
+\end{document}

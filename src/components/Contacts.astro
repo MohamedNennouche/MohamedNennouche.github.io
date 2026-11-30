@@ -1,0 +1,92 @@
+---
+// Liens de contact : un monogramme + un libellé toujours visible.
+import { site } from '../lib/site';
+import { useT, type Lang } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const t = useT(lang);
+
+const LABELS: Record<string, [string, string]> = {
+  linkedin: ['in', 'LinkedIn'],
+  scholar: ['GS', 'Google Scholar'],
+  researchgate: ['RG', 'ResearchGate'],
+  orcid: ['iD', 'ORCID'],
+  hal: ['HAL', 'HAL'],
+  github: ['GH', 'GitHub'],
+};
+const links = Object.entries(site.links)
+  .filter(([k, href]) => href && LABELS[k])
+  .map(([k, href]) => ({ href: href!, mono: LABELS[k][0], label: LABELS[k][1] }));
+---
+<ul class:list={['contacts', { compact }]}>
+  {
+    site.email && (
+      <li>
+        <a href={`mailto:${site.email}`}>
+          <span class="mono" aria-hidden="true"><Icon name="mail" size="1em" /></span>
+          <span>{compact ? t('contact.email') : site.email}</span>
+        </a>
+      </li>
+    )
+  }
+  {
+    links.map((l) => (
+      <li>
+        <a href={l.href} rel="me noopener">
+          <span class="mono" aria-hidden="true">{l.mono}</span>
+          <span>{l.label}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    color: var(--foam);
+    text-decoration: none;
+  }
+  a:hover span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .mono {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid var(--signal);
+    color: var(--signal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  a:hover .mono {
+    background: var(--signal);
+    color: var(--signal-ink);
+  }
+  .compact {
+    gap: 0.25rem 1rem;
+    font-size: var(--step--1);
+  }
+  .compact .mono {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+</style>

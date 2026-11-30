@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Enabling Intelligence in the Deep: A Comprehensive Survey of Semantic Communications for Underwater Wireless Systems",
+    "authors": [
+      "Mohamed Nennouche",
+      "Ali Khalighi",
+      "Zeyad a H Qasem",
+      "Salah Berra",
+      "Georges Kaddoum"
+    ],
+    "date": "2026-06-26",
+    "year": 2026,
+    "type": "journal",
+    "venue": "Proceedings of the IEEE",
+    "hal": "hal-05665330",
+    "url": "https://hal.science/hal-05665330v1",
+    "pdf": "https://hal.science/hal-05665330/document",
+    "status": "submitted"
+  },
+  {
+    "title": "End-to-End Optical Propagation Modeling for Water-to-Air Channels Under Sea Surface and UAV Effects",
+    "authors": [
+      "Mohamed Nennouche",
+      "Mohammad Ali Khalighi",
+      "Alexis Alfredo Dowhuszko",
+      "Djamal Merad"
+    ],
+    "date": "2026-06",
+    "year": 2026,
+    "type": "journal",
+    "venue": "IEEE Photonics Journal",
+    "volume": "18",
+    "issue": "3",
+    "pages": "7301222-7301222",
+    "doi": "10.1109/jphot.2026.3691676",
+    "url": "https://doi.org/10.1109/jphot.2026.3691676"
+  },
+  {
+    "title": "Statistical Characterization of Wind-Induced Beam Refraction and UAV Instability in Water-to-Air Optical Channels",
+    "authors": [
+      "Mohamed Nennouche",
+      "Ikenna Chinazaekpere Ijeh",
+      "Mohammad-Ali Khalighi"
+    ],
+    "date": "2026",
+    "year": 2026,
+    "type": "journal",
+    "venue": "IEEE Wireless Communications Letters",
+    "doi": "10.48550/arxiv.2605.22861",
+    "url": "https://doi.org/10.48550/arxiv.2605.22861",
+    "status": "submitted"
+  },
+  {
+    "title": "Semantic Underwater Optical Wireless Communication Using Variational Autoencoders",
+    "authors": [
+      "Mohamed Nennouche",
+      "Mohammad Ali Khalighi",
+      "Alexis Alfredo Dowhuszko",
+      "Djamal Merad"
+    ],
+    "date": "2025-12-03",
+    "year": 2025,
+    "type": "conference",
+    "venue": "2025 8th International Conference on Advanced Communication Technologies and Networking (CommNet)",
+    "pages": "1-7",
+    "doi": "10.1109/commnet68224.2025.11288833",
+    "url": "https://doi.org/10.1109/commnet68224.2025.11288833"
+  },
+  {
+    "title": "Optical Wireless Communication for Underwater Data Collection : Channel Modeling and Integration of Artificial Intelligence",
+    "authors": [
+      "Mohamed Nennouche"
+    ],
+    "date": "2025-11-20",
+    "year": 2025,
+    "type": "thesis",
+    "hal": "tel-05700606",
+    "url": "https://theses.hal.science/tel-05700606v1",
+    "pdf": "https://theses.hal.science/tel-05700606/document"
+  },
+  {
+    "title": "Application of Machine Learning to Signal Detection in Underwater Wireless Optical Communication Links",
+    "authors": [
+      "Mohamed Nennouche",
+      "Mohammad Ali Khalighi",
+      "Alexis Dowhuszko",
+      "Djamal Merad",
+      "Jean-Marc Boï"
+    ],
+    "date": "2024-07-17",
+    "year": 2024,
+    "type": "conference",
+    "venue": "2024 14th International Symposium on Communication Systems, Networks and Digital Signal Processing (CSNDSP)",
+    "pages": "534-538",
+    "doi": "10.1109/csndsp60683.2024.10636416",
+    "url": "https://doi.org/10.1109/csndsp60683.2024.10636416",
+    "hal": "hal-04671602",
+    "pdf": "https://hal.science/hal-04671602/document"
+  }
+]
